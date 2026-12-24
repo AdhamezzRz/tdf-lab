@@ -1,0 +1,31 @@
+# Content to confirm with the lab
+
+Everything on the site comes from the lab's Instagram (@tdf.digital.lab), its bio, and the
+sister clinic's website. These points could not be verified from those sources.
+
+## Please confirm or correct
+- **Street address** of the lab. The site only says "Degla, Maadi, Cairo".
+- **Opening hours.** Not shown anywhere on the site yet.
+- **WhatsApp number.** The site uses 0127 800 1236 (from the Instagram bio). Meta ads for the
+  clinic use 0121 133 5592.
+- **Service list.** Built from six recent posts: monolithic zirconia (KATANA STML), layered
+  zirconia / e.max, porcelain laminate veneers, hybrid resin overlays (COLTENE BRILLIANT Crios),
+  full-arch / All-on-X, remote design. Add anything missing (surgical guides, night guards,
+  dentures, implant abutments, printed models, etc.).
+- **Machines.** No mill, furnace, printer or scanner brands are named on the site.
+- **Remote design details.** Which software besides exocad, typical turnaround, countries
+  served, output formats, and pricing model.
+- **Delivery.** Whether the lab collects impressions/models and delivers in Cairo or beyond.
+- **Scan formats.** The site says STL and PLY.
+- **Email address**, if the lab has one.
+- **Domain.** Set the `SITE_URL` environment variable once it is chosen.
+
+## Media
+- Work photos are from the lab's own Instagram posts, at Instagram resolution. Original files
+  would look sharper. Patient smile and intraoral photos were left out on purpose.
+- `public/video/milling.mp4` is an AI-generated illustrative film and is labelled as such on the
+  page. Delete the file and the section adapts. A real clip from the lab would be better.
+
+## Instagram highlights not yet used
+"TDF Interns", "Q & A", "All on Xs", "Policy", "Our Services", "Mission & Vision" could not be
+read. Their content would improve the About, FAQ and Services pages.

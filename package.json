@@ -1,0 +1,15 @@
+{
+  "name": "tdf-digital-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website of The Dental Factory - Digital Lab (TDF Digital Lab), Degla, Maadi, Cairo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2"
+  }
+}
