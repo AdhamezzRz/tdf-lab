@@ -153,8 +153,10 @@ ${alt}
 <link rel="stylesheet" href="${asset('css/site.css')}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
+<script src="${asset('js/boot.js')}"></script>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><img src="/img/logo-white.svg" alt="" width="190" height="190"><span></span></div>
 <a class="skip" href="#main">${lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
 ${header(pathName, lang)}
 <main id="main">
@@ -211,6 +213,8 @@ function home(base) {
   </div>
   ${compare()}
 </div></section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">${[0, 1].map(() => `<ul>${c.services.map((s) => `<li>${s.name}${sparkle}</li>`).join('')}</ul>`).join('')}</div></div>
 
 <section class="band band-light" id="services"><div class="wrap">
   <div class="band-head"><h2>What the lab makes</h2><p>Restorations for clinics in Cairo, and design files for clinics and labs anywhere.</p></div>

@@ -2,6 +2,27 @@
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Header state and scroll reveals
+  var root = document.documentElement;
+  var onScroll = function () { root.classList.toggle('scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    var groups = '.band-head, .service-list > li, .materials > div, .steps > li, .work-row > li, .work-grid > li, .about-grid > *, .remote-grid > div:not(.remote-pic), .closing .wrap > *, .prose > *, .faq > details, .ticket > *, .ticket-out, .foot > *, .aside > *';
+    document.querySelectorAll(groups).forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('rv');
+      el.style.setProperty('--i', Math.min(i, 6));
+      io.observe(el);
+    });
+    document.querySelectorAll('.film, .remote-pic').forEach(function (el) { el.classList.add('rv-img'); io.observe(el); });
+  }
+
   // Mobile menu
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('nav');
