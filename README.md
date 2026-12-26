@@ -25,3 +25,8 @@ Every page exists in English and Arabic (`/ar/...`). English text is in `src/con
 - Limits: 12 files per upload, 150 MB each, listed file types only.
 
 Environment variables: `ADMIN_PASSWORD` (required for `/admin`), `DATA_DIR` (optional), `SITE_URL` (set when the domain is connected).
+
+### Email alerts
+
+Each new request, message, approval, change request and extra upload is emailed to `MAIL_TO` (default `dentfactory.lab@gmail.com`) with the case details and a link to the order in `/admin`. Scan files are not attached; they are downloaded from the order.
+Needs `SMTP_USER` and `SMTP_PASS` (for Gmail: the address and a Google app password). Optional: `SMTP_HOST`, `SMTP_PORT`.

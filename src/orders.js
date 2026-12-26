@@ -9,6 +9,7 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const multer = require('multer');
+const nodemailer = require('nodemailer');
 const { kit } = require('./render');
 
 const MB = 1024 * 1024;
@@ -70,6 +71,31 @@ function adopt(o, uploads, by) {
 }
 const discard = (uploads) => (uploads || []).forEach((f) => fs.unlink(f.path, () => {}));
 
+/* ---------- email to the lab ---------- */
+const mailTo = () => process.env.MAIL_TO || 'dentfactory.lab@gmail.com';
+const mailReady = () => !!(process.env.SMTP_USER && process.env.SMTP_PASS);
+let transport = null;
+function notify(base, o, what, extra) {
+  if (!mailReady()) return;
+  if (!transport) {
+    const port = Number(process.env.SMTP_PORT) || 465;
+    transport = nodemailer.createTransport({ host: process.env.SMTP_HOST || 'smtp.gmail.com', port, secure: port === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS.replace(/\s+/g, '') } });
+  }
+  const one = (v) => String(v || '').replace(/[\r\n]+/g, ' ');
+  const rows = [['Name', o.contact.name], ['Clinic or lab', o.contact.clinic], ['Location', o.contact.country], ['WhatsApp', o.contact.phone], ['Email', o.contact.email], ['Request', o.info.kind], ['Restoration', o.info.resto], ['Teeth (FDI)', o.info.teeth], ['Material', o.info.material], ['Shade', o.info.shade], ['Needed by', o.info.date], ['Instructions', o.info.notes]].filter((r) => r[1]);
+  const files = o.files.filter((f) => f.by === 'client');
+  const text = [
+    `${what} ${o.id}`, '',
+    extra ? `${extra}\n` : '',
+    rows.map((r) => `${r[0]}: ${r[1]}`).join('\n'), '',
+    files.length ? `Files (${files.length}):\n${files.map((f) => `- ${f.name} (${fmtSize(f.size)})`).join('\n')}` : 'No files attached.', '',
+    `Open the request, download files and reply:\n${base}/admin/order/${o.id}`,
+  ].join('\n');
+  const mail = { from: `"TDF Digital Lab website" <${process.env.SMTP_USER}>`, to: mailTo(), subject: one(`${what} ${o.id} - ${o.contact.name}`).slice(0, 180), text };
+  if (/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(o.contact.email)) mail.replyTo = o.contact.email;
+  transport.sendMail(mail).catch((e) => console.error('mail failed', e.message));
+}
+
 /* ---------- small guards ---------- */
 const hits = new Map();
 function limited(key, max, windowMs) {
@@ -124,8 +150,8 @@ module.exports = function mount(app, baseOf) {
   const form = express.urlencoded({ extended: false, limit: '40kb' });
 
   /* ---------- order form ---------- */
-  const fileInput = (o, id) => `<div class="field"><label for="${id}">${o.files}</label>
-      <input id="${id}" name="files" type="file" multiple required accept="${ALLOWED.join(',')}" data-files>
+  const fileInput = (o, id, need = true) => `<div class="field"><label for="${id}">${o.files}</label>
+      <input id="${id}" name="files" type="file" multiple${need ? ' required' : ''} accept="${ALLOWED.join(',')}" data-files>
       <p class="hint">${o.filesHelp}</p><ul class="file-list" data-file-list></ul></div>`;
 
   function orderPage(lang, base, error, v = {}) {
@@ -164,7 +190,7 @@ module.exports = function mount(app, baseOf) {
     <div class="field"><label for="o-notes">${o.notes}</label><textarea id="o-notes" name="notes" rows="4" maxlength="4000" placeholder="${esc(o.notesPh)}">${val('notes')}</textarea></div>
 
     <h2>${o.filesH}</h2>
-    ${fileInput(o, 'o-files')}
+    ${fileInput(o, 'o-files', false)}
     <label class="check"><input type="checkbox" name="consent" value="1" required><span>${o.consent}</span></label>
     <div class="actions"><button class="btn btn-solid" type="submit" data-order-submit>${o.submit}</button></div>
     <div class="progress" hidden data-progress><span></span></div>
@@ -196,12 +222,12 @@ module.exports = function mount(app, baseOf) {
     const b = req.body || {};
     if (b.website) { discard(req.files); return wantsJson ? res.json({ ok: true, url: k.L('/') }) : res.redirect(303, k.L('/')); }
     const name = clean(b.name, 120); const phone = clean(b.phone, 30);
-    if (!name || !phone || !b.consent || !(req.files || []).length) return fail('required');
+    if (!name || !phone || !b.consent) return fail('required');
     const teeth = [].concat(b.teeth || []).map((x) => clean(x, 2)).filter((x) => /^[1-4][1-8]$/.test(x)).slice(0, 32);
     const order = {
       id: newId(), token: crypto.randomBytes(20).toString('hex'), lang, created: now(), status: 'received',
       contact: { name, clinic: clean(b.clinic, 120), phone, email: clean(b.email, 120), country: clean(b.country, 120) },
-      info: { kind: o.kinds[b.kind === '1' ? 1 : 0], resto: clean(b.resto, 120), teeth: teeth.join(', '), material: clean(b.material, 200), shade: clean(b.shade, 80), date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', notes: clean(b.notes, 4000) },
+      info: { kind: o.kinds[['0', '1', '2'].includes(b.kind) ? Number(b.kind) : 0], resto: clean(b.resto, 120), teeth: teeth.join(', '), material: clean(b.material, 200), shade: clean(b.shade, 80), date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', notes: clean(b.notes, 4000) },
       files: [], messages: [],
     };
     try {
@@ -209,6 +235,7 @@ module.exports = function mount(app, baseOf) {
       adopt(order, req.files, 'client');
       writeOrder(order);
     } catch (e) { console.error('order save failed', e.message); return fail('generic', 500); }
+    notify(baseOf(req), order, 'New request');
     const url = `${k.L('/track')}/${order.id}/${order.token}?new=1`;
     return wantsJson ? res.json({ ok: true, url }) : res.redirect(303, url);
   }
@@ -299,7 +326,9 @@ module.exports = function mount(app, baseOf) {
       if (o.status === 'preview' && action === 'approve') { o.status = 'approved'; o.messages.push({ by: 'client', text: text || x.approve, at: now() }); }
       else if (o.status === 'preview' && action === 'changes') { if (!text) return res.redirect(303, back); o.status = 'changes'; o.messages.push({ by: 'client', text, at: now() }); }
       else if (text) o.messages.push({ by: 'client', text, at: now() });
+      else return res.redirect(303, back);
       writeOrder(o);
+      notify(baseOf(req), o, o.status === 'approved' && action === 'approve' ? 'Design approved' : action === 'changes' ? 'Changes requested' : 'New message on', `Message from the dentist:\n${o.messages[o.messages.length - 1].text}`);
       res.redirect(303, back);
     });
     app.post(`${pre}/:id/:token/files`, privatePage, sameOrigin, async (req, res) => {
@@ -308,7 +337,7 @@ module.exports = function mount(app, baseOf) {
       const back = `${pre}/${o.id}/${o.token}`;
       if (o.status === 'closed' || o.files.length > 60 || limited(`up:${o.id}`, 10, 3600e3)) return res.redirect(303, back);
       const err = await takeFiles(req, res);
-      if (!err && (req.files || []).length) { adopt(o, req.files, 'client'); writeOrder(o); }
+      if (!err && (req.files || []).length) { adopt(o, req.files, 'client'); writeOrder(o); notify(baseOf(req), o, 'More files added to', `${req.files.length} new file(s).`); }
       res.redirect(303, back);
     });
   });
@@ -330,7 +359,7 @@ module.exports = function mount(app, baseOf) {
     const list = listOrders();
     const rows = list.map((o) => `<tr><td><a href="/admin/order/${o.id}">${o.id}</a></td><td>${fmtDate(o.created)}</td><td>${esc(o.contact.name)}${o.contact.clinic ? `<br><small>${esc(o.contact.clinic)}</small>` : ''}</td><td>${esc(o.info.resto)}<br><small>${esc(o.info.kind)}</small></td><td>${o.files.length}</td><td><span class="pill pill-${o.status}">${S.statuses[o.status]}</span></td></tr>`).join('');
     res.type('html').send(adminShell(req, 'Design orders', `${DATA ? '' : '<p class="notice notice-bad">No writable storage folder. Orders cannot be saved.</p>'}
-      <div class="admin-bar"><p>${list.length} order${list.length === 1 ? '' : 's'}. New orders need the price and turnaround confirmed with the dentist.</p><form method="post" action="/admin/logout"><button class="btn btn-line btn-small" type="submit">Sign out</button></form></div>
+      <div class="admin-bar"><p>${list.length} order${list.length === 1 ? '' : 's'}. New orders need the price and turnaround confirmed with the dentist. ${mailReady() ? `Each request is also emailed to ${esc(mailTo())}.` : 'Email alerts are off: add SMTP_PASS in Hostinger.'}</p><form method="post" action="/admin/logout"><button class="btn btn-line btn-small" type="submit">Sign out</button></form></div>
       ${list.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Order</th><th>Sent (UTC)</th><th>From</th><th>Case</th><th>Files</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="hint">No orders yet.</p>'}`));
   });
 
@@ -415,5 +444,5 @@ module.exports = function mount(app, baseOf) {
     });
   });
 
-  app.get('/healthz', (req, res) => res.type('text/plain').send(`ok storage=${DATA ? 'yes' : 'no'} admin=${adminPass() ? 'on' : 'off'}`));
+  app.get('/healthz', (req, res) => res.type('text/plain').send(`ok storage=${DATA ? 'yes' : 'no'} admin=${adminPass() ? 'on' : 'off'} mail=${mailReady() ? 'on' : 'off'}`));
 };
