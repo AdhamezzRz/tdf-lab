@@ -20,11 +20,10 @@ const site = {
   city: 'Cairo',
   country: 'Egypt',
   countryCode: 'EG',
-  geo: { lat: 29.9603, lng: 31.2569 },
   instagram: 'https://www.instagram.com/tdf.digital.lab/',
   clinicUrl: 'https://thedentalfactoryclinic.com',
   clinicInstagram: 'https://www.instagram.com/drtareksalehthedentalfactory/',
-  updated: '2026-12-24',
+  updated: '2026-12-26',
 };
 
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -256,10 +255,10 @@ const steps = [
 ];
 
 const remoteSteps = [
-  { h: 'Send your scan', p: 'Export STL or PLY files from any intraoral or desktop scanner and send them on WhatsApp with your instructions.' },
+  { h: 'Upload your scan', p: 'Export STL or PLY files from any intraoral or desktop scanner and upload them on the order page with your instructions.' },
   { h: 'We design in exocad', p: 'Crowns, bridges, veneers, overlays or a full arch, designed to your parameters.' },
-  { h: 'Review the design', p: 'You receive previews, request changes, and approve.' },
-  { h: 'Receive your files', p: 'You get production-ready files to mill or print in your own facility.' },
+  { h: 'Review the design', p: 'Previews appear on your order link. You request changes or approve.' },
+  { h: 'Download your files', p: 'You download production-ready files to mill or print in your own facility.' },
 ];
 
 const materials = [
@@ -345,7 +344,7 @@ const faqs = [
   },
   {
     q: 'How do I send a case?',
-    a: 'Send your intraoral scan files on WhatsApp to 0127 800 1236 with the restoration type, material, shade and any photos. The case ticket on this site writes that message for you.',
+    a: 'Upload your scan files on the design order page of this site, or send them on WhatsApp to 0127 800 1236 with the restoration type, material, shade and any photos. The case ticket on this site writes that message for you.',
   },
   {
     q: 'Which scan files can I send?',
@@ -408,38 +407,13 @@ const pages = {
     h1: 'Send a case',
     lead: 'Fill in the ticket and it becomes a WhatsApp message to the lab. Attach your scan files in the chat.',
   },
-  ar: {
-    path: '/ar',
-    title: 'TDF Digital Lab | معمل أسنان رقمي في المعادي، القاهرة',
-    description:
-      'TDF Digital Lab هو المعمل الرقمي التابع لـ The Dental Factory في دجلة، المعادي. زيركون مونوليثيك وطبقات، فينير إيماكس، أوفرلاي هايبرد ريزن، حالات الفك الكامل، وخدمة تصميم exocad عن بُعد للعيادات والمعامل.',
+  order: {
+    path: '/order',
+    title: 'Order a dental CAD design online | TDF Digital Lab',
+    description: 'Upload your scan files and order a dental CAD design from TDF Digital Lab online. Track the order, review previews and download your design files from one private link.',
+    h1: 'Order a design online',
+    lead: 'Upload your scan, describe the case, and follow the order on your own private link until the design files are ready to download.',
   },
 };
 
-const ar = {
-  heroTitle: 'من أطباء الأسنان، لأطباء الأسنان.',
-  heroLead:
-    'معمل أسنان رقمي في دجلة، المعادي. نصمّم كل حالة على exocad وننفّذها بخامات نثق بها، ونقدّم خدمة التصميم عن بُعد للعيادات والمعامل.',
-  ctaCase: 'أرسل حالة على واتساب',
-  ctaDesign: 'اطلب تصميم فقط',
-  servicesTitle: 'ماذا نصنع',
-  services: [
-    ['زيركون مونوليثيك', 'تيجان وجسور وفك كامل من KATANA STML متعدد الطبقات.'],
-    ['زيركون وإيماكس بالطبقات', 'هيكل مخروط بدقة وسيراميك يُبنى يدويًا للحالات التجميلية.'],
-    ['فينير بورسلين', 'يبدأ بتصميم رقمي للابتسامة توافق عليه قبل التنفيذ.'],
-    ['أوفرلاي وأونلاي هايبرد ريزن', 'مخروطة من COLTENE BRILLIANT Crios لترميمات خلفية محافظة.'],
-    ['الفك الكامل و All-on-X', 'تصميم كامل على الشاشة قبل أي إنتاج.'],
-    ['تصميم CAD عن بُعد', 'أرسل الاسكان واستلم ملفات التصميم جاهزة للخرط أو الطباعة.'],
-  ],
-  remoteTitle: 'تصميم عن بُعد للعيادات والمعامل',
-  remoteLead: 'عندك ماكينة الخرط أو الطابعة ونحن نقوم بالتصميم. أرسل ملفات STL أو PLY من أي مكان واستلم ملفات جاهزة للإنتاج بعد موافقتك على التصميم.',
-  remoteSteps: ['أرسل الاسكان على واتساب', 'نصمّم الحالة على exocad', 'تراجع التصميم وتطلب التعديلات', 'تستلم الملفات'],
-  whyTitle: 'معمل خرج من داخل عيادة',
-  whyText:
-    'تأسست The Dental Factory على يد د. طارق صالح، بخبرة أكثر من 30 عامًا في طب الأسنان بالقاهرة. بُني المعمل داخل العيادة ليُصنع كل تاج وفينير تحت إشراف طبيب، واليوم يعمل المعمل نفسه مع أطباء آخرين.',
-  contactTitle: 'تواصل معنا',
-  contactText: 'شارع 221، دجلة، المعادي، القاهرة',
-  fullSite: 'باقي الموقع باللغة الإنجليزية',
-};
-
-module.exports = { site, wa, nav, services, steps, remoteSteps, materials, work, faqs, pages, ar };
+module.exports = { site, wa, nav, services, steps, remoteSteps, materials, work, faqs, pages };

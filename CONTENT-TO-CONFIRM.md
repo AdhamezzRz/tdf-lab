@@ -28,3 +28,9 @@ sister clinic's website. These points could not be verified from those sources.
 ## Instagram highlights not yet used
 "TDF Interns", "Q & A", "All on Xs", "Policy", "Our Services", "Mission & Vision" could not be
 read. Their content would improve the About, FAQ and Services pages.
+
+## Arabic and the order page
+
+- The Arabic pages were written by Claude, not by the lab. Have an Arabic-speaking dentist read them, especially the clinical terms.
+- The order page says the lab confirms price and turnaround before work starts. Confirm that is how you want to work.
+- The order page asks dentists to remove patient names from file names. Decide how long finished orders are kept before they are deleted in `/admin`.

@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const compression = require('compression');
 const { routes, notFound, sitemap, robots, llms } = require('./src/render');
+const mountOrders = require('./src/orders');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -54,8 +55,8 @@ app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap(b
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(robots(baseOf(req))));
 app.get('/llms.txt', (req, res) => res.type('text/plain; charset=utf-8').send(llms(baseOf(req), false)));
 app.get('/llms-full.txt', (req, res) => res.type('text/plain; charset=utf-8').send(llms(baseOf(req), true)));
-app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
+mountOrders(app, baseOf);
 
-app.use((req, res) => res.status(404).type('html').send(notFound(baseOf(req))));
+app.use((req, res) => res.status(404).type('html').send(notFound(baseOf(req), req.path.startsWith('/ar/') ? 'ar' : 'en')));
 
 app.listen(PORT, () => console.log(`TDF Digital Lab listening on ${PORT}`));

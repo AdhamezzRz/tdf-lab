@@ -11,3 +11,17 @@ Website for The Dental Factory - Digital Lab (Degla, Maadi, Cairo). Node.js + Ex
 - Set `SITE_URL` (for example `https://example.com`) in the host's environment variables so
   canonical links, the sitemap and structured data use the real domain.
 - See `CONTENT-TO-CONFIRM.md` for facts the lab still needs to confirm.
+
+## Languages
+
+Every page exists in English and Arabic (`/ar/...`). English text is in `src/content.js`, Arabic in `src/content.ar.js`, and interface labels for both in `src/ui.js`.
+
+## Online design orders
+
+- `/order` and `/ar/order`: a dentist uploads scan files and case details. They get an order number and a private link (`/track/<order>/<token>`) where they see the status, read and send messages, download files from the lab, and approve a preview or ask for changes.
+- `/admin`: the lab's side. Sign in with the password in the `ADMIN_PASSWORD` environment variable. List orders, download scans, send previews and final files, message the dentist, change the status, delete an order.
+- Orders are stored on disk in `DATA_DIR` (default: `tdf-lab-data` in the home folder, outside the app so deploys do not erase it). Back this folder up.
+- There is no email or automatic alert. The dentist is asked to tell the lab on WhatsApp after ordering, and the lab checks `/admin`.
+- Limits: 12 files per upload, 150 MB each, listed file types only.
+
+Environment variables: `ADMIN_PASSWORD` (required for `/admin`), `DATA_DIR` (optional), `SITE_URL` (set when the domain is connected).
