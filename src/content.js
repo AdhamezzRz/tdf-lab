@@ -15,6 +15,8 @@ const site = {
   phoneIntl: '+201278001236',
   whatsapp: '201278001236',
   area: 'Degla, Maadi',
+  street: 'St. 221, Degla, Maadi',
+  email: 'dentfactory.lab@gmail.com',
   city: 'Cairo',
   country: 'Egypt',
   countryCode: 'EG',
@@ -319,7 +321,7 @@ const faqs = [
   },
   {
     q: 'Where is TDF Digital Lab located?',
-    a: 'In Degla, Maadi, Cairo, Egypt. You can reach the lab by phone or WhatsApp on 0127 800 1236 (+20 127 800 1236).',
+    a: 'On Street 221 in Degla, Maadi, Cairo, Egypt. You can reach the lab by phone or WhatsApp on 0127 800 1236 (+20 127 800 1236).',
   },
   {
     q: 'What does "By dentists, for dentists" mean?',
@@ -436,7 +438,7 @@ const ar = {
   whyText:
     'تأسست The Dental Factory على يد د. طارق صالح، بخبرة أكثر من 30 عامًا في طب الأسنان بالقاهرة. بُني المعمل داخل العيادة ليُصنع كل تاج وفينير تحت إشراف طبيب، واليوم يعمل المعمل نفسه مع أطباء آخرين.',
   contactTitle: 'تواصل معنا',
-  contactText: 'دجلة، المعادي، القاهرة',
+  contactText: 'شارع 221، دجلة، المعادي، القاهرة',
   fullSite: 'باقي الموقع باللغة الإنجليزية',
 };
 

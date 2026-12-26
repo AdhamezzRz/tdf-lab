@@ -47,7 +47,9 @@ function labSchema(base) {
     logo: `${base}/img/logo-512.png`,
     image: `${base}/img/full-arch-zirconia-finished.jpg`,
     telephone: site.phoneIntl,
-    address: { '@type': 'PostalAddress', streetAddress: 'Degla', addressLocality: 'Maadi', addressRegion: 'Cairo', addressCountry: 'EG' },
+    email: site.email,
+    slogan: 'By dentists, for dentists.',
+    address: { '@type': 'PostalAddress', streetAddress: 'St. 221, Degla', addressLocality: 'Maadi', addressRegion: 'Cairo', addressCountry: 'EG' },
     areaServed: [{ '@type': 'City', name: 'Cairo' }, { '@type': 'Country', name: 'Egypt' }, 'Worldwide (remote CAD design)'],
     contactPoint: { '@type': 'ContactPoint', telephone: site.phoneIntl, contactType: 'customer service', availableLanguage: ['en', 'ar'], url: `https://wa.me/${site.whatsapp}` },
     sameAs: [site.instagram],
@@ -73,13 +75,13 @@ const crumbSchema = (base, trail) => ({
 function header(current, lang) {
   if (lang === 'ar') {
     return `<header class="site-header"><div class="wrap bar">
-  <a class="brand" href="/ar"><img src="/img/logo.webp" alt="" width="44" height="44"><span class="brand-name" dir="ltr">The Dental Factory <span>Digital Lab</span></span></a>
+  <a class="brand" href="/ar"><img src="/img/logo-white.svg" alt="" width="52" height="52"><span class="brand-name" dir="ltr">The Dental Factory <span>Digital Lab</span></span></a>
   <div class="bar-end"><a class="lang" href="/" lang="en" hreflang="en">English</a><a class="btn btn-solid" href="${waCase}">${esc(c.ar.ctaCase)}</a></div>
 </div></header>`;
   }
   const links = c.nav.map((n) => `<li><a href="${n.href}"${current.startsWith(n.href) ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('');
   return `<header class="site-header"><div class="wrap bar">
-  <a class="brand" href="/" aria-label="TDF Digital Lab, home"><img src="/img/logo.webp" alt="" width="44" height="44"><span class="brand-name">The Dental Factory <span>Digital Lab</span></span></a>
+  <a class="brand" href="/" aria-label="TDF Digital Lab, home"><img src="/img/logo-white.svg" alt="" width="52" height="52"><span class="brand-name">The Dental Factory <span>Digital Lab</span></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" class="nav" aria-label="Main"><ul>${links}<li><a class="lang" href="/ar" lang="ar" hreflang="ar">العربية</a></li></ul></nav>
   <a class="btn btn-solid bar-cta" href="/contact">Send a case</a>
@@ -96,16 +98,18 @@ function footer(lang) {
   }
   return `<footer class="site-footer"><div class="wrap foot">
   <div class="foot-brand">
-    <img src="/img/logo.webp" alt="The Dental Factory Digital Lab logo" width="96" height="96" loading="lazy">
-    <p>The digital dental laboratory of The Dental Factory.<br>By dentists, for dentists.</p>
+    <img src="/img/logo-white.svg" alt="The Dental Factory Digital Lab logo" width="150" height="150" loading="lazy">
+    <p>The digital dental laboratory of The Dental Factory.</p>
+    <img class="slogan" src="/img/slogan-white.svg" alt="By dentists, for dentists" width="170" height="170" loading="lazy">
   </div>
   <nav aria-label="Services"><h2>Services</h2><ul>${c.services.map((s) => `<li><a href="${serviceHref(s)}">${s.name}</a></li>`).join('')}</ul></nav>
   <nav aria-label="Lab"><h2>Lab</h2><ul>
     <li><a href="/work">Recent work</a></li><li><a href="/about">About</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Send a case</a></li><li><a href="/ar" lang="ar">العربية</a></li>
   </ul></nav>
   <div><h2>Contact</h2><ul>
-    <li>Degla, Maadi, Cairo, Egypt</li>
+    <li>St. 221, Degla, Maadi, Cairo, Egypt</li>
     <li><a href="tel:${site.phoneIntl}">${site.phoneDisplay}</a></li>
+    <li><a href="mailto:${site.email}">${site.email}</a></li>
     <li><a href="${waCase}">WhatsApp</a></li>
     <li><a href="${site.instagram}" rel="me">Instagram @tdf.digital.lab</a></li>
     <li><a href="${site.clinicUrl}">The Dental Factory clinic</a></li>
@@ -365,7 +369,7 @@ function aboutPage(base) {
       <li><strong>No shortcuts.</strong> If a scan is not good enough to produce a restoration we would seat ourselves, we will ask for a new one.</li>
     </ul>
     <h2>Where to find us</h2>
-    <p>Degla, Maadi, Cairo. Call or message <a href="tel:${site.phoneIntl}">${site.phoneDisplay}</a>, or follow the work on <a href="${site.instagram}" rel="noopener">Instagram</a>. The clinic is at <a href="${site.clinicUrl}">thedentalfactoryclinic.com</a>.</p>
+    <p>St. 221, Degla, Maadi, Cairo. Email <a href="mailto:${site.email}">${site.email}</a>, call or message <a href="tel:${site.phoneIntl}">${site.phoneDisplay}</a>, or follow the work on <a href="${site.instagram}" rel="noopener">Instagram</a>. The clinic is at <a href="${site.clinicUrl}">thedentalfactoryclinic.com</a>.</p>
   </article>
   <aside class="aside">
     <figure>${pic('technician-inspecting-arch', 'Gloved hands inspecting a full-arch restoration at the bench')}<figcaption>Checking a full arch at the bench.</figcaption></figure>
@@ -417,7 +421,8 @@ function contactPage(base) {
     <ul class="direct">
       <li><a href="tel:${site.phoneIntl}">${site.phoneDisplay}</a></li>
       <li><a href="${site.instagram}" rel="noopener">Instagram @tdf.digital.lab</a></li>
-      <li>Degla, Maadi, Cairo, Egypt</li>
+      <li><a href="mailto:${site.email}">${site.email}</a></li>
+      <li>St. 221, Degla, Maadi, Cairo, Egypt</li>
     </ul>
   </aside>
 </div></section>`;
@@ -478,7 +483,7 @@ function robots(base) {
 
 function llms(base, full) {
   let t = `# ${site.name}\n\n> ${site.description}\n\n`;
-  t += `- Full name: ${site.legalName}\n- Line: By dentists, for dentists.\n- Location: Degla, Maadi, Cairo, Egypt\n- Phone and WhatsApp: ${site.phoneIntl} (local ${site.phoneDisplay})\n- Instagram: ${site.instagram}\n- Parent clinic: The Dental Factory, founded by Dr. Tarek Saleh (${site.clinicUrl})\n- Customers: dentists, dental clinics and dental laboratories (B2B). The lab does not treat patients.\n\n`;
+  t += `- Full name: ${site.legalName}\n- Line: By dentists, for dentists.\n- Location: St. 221, Degla, Maadi, Cairo, Egypt\n- Email: ${site.email}\n- Phone and WhatsApp: ${site.phoneIntl} (local ${site.phoneDisplay})\n- Instagram: ${site.instagram}\n- Parent clinic: The Dental Factory, founded by Dr. Tarek Saleh (${site.clinicUrl})\n- Customers: dentists, dental clinics and dental laboratories (B2B). The lab does not treat patients.\n\n`;
   t += `## Services\n\n${c.services.map((s) => `- [${s.name}](${base}${serviceHref(s)}): ${s.short}`).join('\n')}\n\n`;
   t += `## Materials and software\n\n${c.materials.map((m) => `- ${m.name} (${m.maker}): ${m.use}`).join('\n')}\n\n`;
   t += `## Pages\n\n- [Remote design](${base}/remote-design): design-only service for clinics and labs\n- [Recent work](${base}/work)\n- [About](${base}/about)\n- [FAQ](${base}/faq)\n- [Send a case](${base}/contact)\n- [Arabic](${base}/ar)\n`;

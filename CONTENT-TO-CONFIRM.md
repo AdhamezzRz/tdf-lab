@@ -4,7 +4,7 @@ Everything on the site comes from the lab's Instagram (@tdf.digital.lab), its bi
 sister clinic's website. These points could not be verified from those sources.
 
 ## Please confirm or correct
-- **Street address** of the lab. The site only says "Degla, Maadi, Cairo".
+- **Street address.** The site uses "St. 221, Degla, Maadi" from the business card. Add a building number if there is one.
 - **Opening hours.** Not shown anywhere on the site yet.
 - **WhatsApp number.** The site uses 0127 800 1236 (from the Instagram bio). Meta ads for the
   clinic use 0121 133 5592.
@@ -17,7 +17,6 @@ sister clinic's website. These points could not be verified from those sources.
   served, output formats, and pricing model.
 - **Delivery.** Whether the lab collects impressions/models and delivers in Cairo or beyond.
 - **Scan formats.** The site says STL and PLY.
-- **Email address**, if the lab has one.
 - **Domain.** Set the `SITE_URL` environment variable once it is chosen.
 
 ## Media
