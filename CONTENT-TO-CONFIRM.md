@@ -22,8 +22,8 @@ sister clinic's website. These points could not be verified from those sources.
 ## Media
 - Work photos are from the lab's own Instagram posts, at Instagram resolution. Original files
   would look sharper. Patient smile and intraoral photos were left out on purpose.
-- `public/video/milling.mp4` is an AI-generated illustrative film and is labelled as such on the
-  page. Delete the file and the section adapts. A real clip from the lab would be better.
+- `public/video/lab-reel.mp4` is cut from the lab's own Instagram reel (first 24 seconds, no sound). The original file would look sharper.
+- Only one reel could be downloaded from the public Instagram view. Send the other clips as files to add them.
 
 ## Instagram highlights not yet used
 "TDF Interns", "Q & A", "All on Xs", "Policy", "Our Services", "Mission & Vision" could not be

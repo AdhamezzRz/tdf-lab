@@ -12,7 +12,7 @@ const ver = (f) => {
   catch (e) { return '0'; }
 };
 const asset = (f) => `/${f}?v=${ver(f)}`;
-const hasFilm = () => fs.existsSync(path.join(PUB, 'video', 'milling.mp4'));
+const hasFilm = () => fs.existsSync(path.join(PUB, 'video', 'lab-reel.mp4'));
 
 const sparkle = '<svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 7 5 11.2 12 12-7 .8-11.2 5-12 12-.8-7-5-11.2-12-12 7-.8 11.2-5 12-12z"/></svg>';
 
@@ -20,6 +20,8 @@ const img = (name, alt, w, h, opts = {}) =>
   `<picture><source srcset="/img/${name}.webp" type="image/webp"><img src="/img/${name}.jpg" alt="${esc(alt)}" width="${w}" height="${h}"${opts.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 
 const dims = {
+  'hero-design': [1200, 800],
+  'hero-finished': [1200, 800],
   'full-arch-zirconia-exocad-design': [774, 516], 'full-arch-zirconia-finished': [1080, 720],
   'full-arch-katana-stml-on-model': [1080, 720], 'monolithic-zirconia-anterior-detail': [1080, 720],
   'exocad-full-arch-design-angle': [755, 503], 'ceramic-layering-in-progress': [1080, 1080],
@@ -167,8 +169,8 @@ ${footer(lang)}
 /* ---------- shared blocks ---------- */
 const compare = () => `<figure class="compare" data-compare>
   <div class="compare-frame">
-    <div class="compare-layer compare-after">${pic('full-arch-zirconia-finished', 'The finished full-arch zirconia restoration on a model', { eager: true })}</div>
-    <div class="compare-layer compare-before">${pic('full-arch-zirconia-exocad-design', 'The same full-arch case as an exocad design', { eager: true })}</div>
+    <div class="compare-layer compare-after">${pic('hero-finished', 'The finished full-arch zirconia restoration on a model, front view', { eager: true })}</div>
+    <div class="compare-layer compare-before">${pic('hero-design', 'The same full-arch case as an exocad design, front view', { eager: true })}</div>
     <span class="compare-tag compare-tag-a">Design in exocad</span>
     <span class="compare-tag compare-tag-b">Milled in KATANA STML</span>
     <span class="compare-handle" aria-hidden="true">${sparkle}</span>
@@ -198,7 +200,7 @@ const closing = (h, p) => `<section class="closing"><div class="wrap">
 function home(base) {
   const p = c.pages.home;
   const film = hasFilm()
-    ? `<figure class="film"><video muted loop playsinline preload="none" poster="/img/milling-poster.jpg" data-film><source src="/video/milling.mp4" type="video/mp4"></video><figcaption>Illustrative film of zirconia milling.</figcaption></figure>`
+    ? `<figure class="film"><video muted loop playsinline preload="none" poster="/img/lab-reel-poster.jpg" data-film><source src="/video/lab-reel.mp4" type="video/mp4"></video><figcaption>Inside the lab: milling, design, staining and firing. From our Instagram.</figcaption></figure>`
     : '';
   const body = `<section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
