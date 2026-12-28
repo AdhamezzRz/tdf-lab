@@ -83,7 +83,7 @@ function make(lang) {
   });
 
   /* ---------- chrome ---------- */
-  const brand = `<a class="brand" href="${L('/')}" aria-label="${esc(t.brandAria)}"><img src="/img/logo-white.svg" alt="" width="52" height="52"><span class="brand-name" dir="ltr">The Dental Factory <span>Digital Lab</span></span></a>`;
+  const brand = `<a class="brand" href="${L('/')}" aria-label="${esc(t.brandAria)}"><img src="/img/mark-white.svg" alt="" width="46" height="46"><span class="brand-name" dir="ltr">The Dental Factory <span>Digital Lab</span></span></a>`;
   function header(current, alt) {
     const links = c.nav.map((n) => `<li><a href="${L(n.href)}"${current.startsWith(L(n.href)) ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('');
     return `<header class="site-header"><div class="wrap bar">
@@ -157,7 +157,7 @@ ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify(graph).rep
 <script src="${asset('js/boot.js')}"></script>
 </head>
 <body>
-<div class="loader" aria-hidden="true"><img src="/img/logo-white.svg" alt="" width="190" height="190"><span></span></div>
+<div class="loader" aria-hidden="true"><img src="/img/logo-white.svg" alt="" width="240" height="240"><span></span></div>
 <a class="skip" href="#main">${t.skip}</a>
 ${header(pathName, altPath)}
 <main id="main">

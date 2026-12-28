@@ -46,7 +46,7 @@ h3{font:600 1.125rem/1.3 var(--body)}
 .site-header{position:sticky;top:0;z-index:10;background:rgba(24,31,57,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;margin-inline-end:auto}
-.brand img{width:3.25rem;height:3.25rem}
+.brand img{width:2.9rem;height:2.9rem}
 .brand-name{font:400 .8rem/1.35 var(--display);letter-spacing:.24em;text-transform:uppercase}
 .brand-name span{display:block;color:var(--mist)}
 .nav ul{display:flex;gap:1.5rem;align-items:center}
@@ -240,7 +240,7 @@ h3{font:600 1.125rem/1.3 var(--body)}
 .foot ul{display:grid;gap:.55rem;color:var(--mist)}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--white);text-decoration:underline}
-.foot-brand img{margin:-1rem 0 .5rem -1rem}
+.foot-brand img{margin:0 0 1rem}
 .foot-brand .slogan{margin:.5rem 0 0 -1.5rem;opacity:.9}
 .foot-brand p{color:var(--mist)}
 .legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule);color:var(--mist);font-size:.875rem}
